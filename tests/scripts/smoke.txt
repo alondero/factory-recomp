@@ -1,0 +1,3 @@
+wait 300
+screenshot build/smoke.bmp
+quit

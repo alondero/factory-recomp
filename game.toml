@@ -1,0 +1,37 @@
+# Factory - An Industrial Devolution. Build with:  python -m centris build .
+[game]
+name = "Factory - An Industrial Devolution"
+exe = "factoryanindustrialdevolution"                  # factoryanindustrialdevolution.exe is written next to this file
+data_dir = "FactoryAnIndustrialDevolutionData"        # saves and preferences live here, next to the executable
+default_save = "Factory - An Industrial Devolution.save"
+
+[source]
+# Your own copy of the original game: a StuffIt/Compact Pro archive, a disk image or a MacBinary
+# file. It is not committed; set the real path in game.local.toml or pass --source to the build.
+archive = "factory_industrial_devol.sit"
+app = "Factory 1.3:Factory 1.3"
+extract = "extract.py"
+# Optional release fingerprints: hash build/app.rsrc (and build/app.data when present) after a
+# build, then uncomment and commit the values to reject other releases or a corrupted cache.
+# rsrc_sha256 = "64 hexadecimal characters"
+# data_sha256 = "64 hexadecimal characters"
+
+# Documents the game opens at run time are copied into the data folder:
+# [[source.files]]
+# from = "Levels:*"
+# to = "Levels"
+
+[runtime]
+scale = 2                      # screen pixels per Mac pixel; 0 remembers the user's choice
+controls = "classic"           # "classic" System 7 look, or "modern" flat Windows-style controls
+backend = "win32"              # or "sdl2"
+screen_depth = 8             # Factory chooses its 256-colour graphics on an indexed screen
+hooks = ["hooks.c"]          # fixed 640x480 screen and windowed menu/dialog presentation
+init = "factory_init"        # function in hooks.c, run once at startup
+
+# Byte patches to the original code, guarded by the bytes expected there:
+# [[m68k.patch]]
+# address = 0x20000
+# expect = "4e75"
+# replace = "4e71"
+# comment = "why"

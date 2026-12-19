@@ -1,0 +1,23 @@
+# Local copies of commercial game data are required to build but must not be committed.
+*.sit
+FactoryAnIndustrialDevolutionData/
+game.local.toml
+
+# Generated extraction, recompilation, objects, screenshots, logs, and the linked executable.
+build/
+build-log.txt
+build-survey.txt
+factoryanindustrialdevolution.exe
+
+# Local agent and editor state.
+.agents/
+.claude/
+.devin/
+.opencode/
+.worktrees/
+
+# Python caches and environments.
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
