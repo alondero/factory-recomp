@@ -13,7 +13,7 @@ int main(void) {
         printf("CreateResFile error %d\n", err);
         return 1;
     }
-    FILE *f = fopen("build/unit-resource-data/empty.pref", "rb");
+    FILE *f = fopen("build/unit-resource-data/.empty.pref.rsrc", "rb");
     if (!f) {
         printf("resource file missing\n");
         return 1;
