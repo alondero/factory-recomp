@@ -22,3 +22,4 @@ factoryanindustrialdevolution.exe
 __pycache__/
 *.py[cod]
 .ruff_cache/
+/factoryanindustrialdevolution
