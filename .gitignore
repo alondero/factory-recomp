@@ -5,6 +5,7 @@ game.local.toml
 
 # Generated extraction, recompilation, objects, screenshots, logs, and the linked executable.
 build/
+dist/
 build-log.txt
 build-survey.txt
 factoryanindustrialdevolution.exe

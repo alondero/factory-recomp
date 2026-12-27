@@ -80,6 +80,21 @@ scripted run looks like:
 .\factoryanindustrialdevolution.exe --headless --script path\to\script.txt --data-dir path\to\data
 ```
 
+## Releases
+
+The [releases page](https://github.com/alondero/factory-recomp/releases) has source kits: this repository together with the
+Centris version it is tested against, in one `.zip`. A kit holds no part of Factory - An Industrial Devolution, so there is no
+ready-made program to download. Unpack it, add your own `factory_industrial_devol.sit` and follow the build steps
+above, skipping the `git` commands.
+
+Maintainers publish a kit with *Actions > Release > Run workflow*, which asks for a version tag such as `v1.0.0`.
+The workflow packs the committed files, then checks on Windows and Linux that the kit installs, that the
+runtime and hooks compile and that the build asks for the original game. It cannot run the game tests, so run those
+first.
+
+`python tools/package.py v1.0.0` packs a finished build for your own use. **That package contains the
+original game's code and data: do not share it.**
+
 ## Project layout
 
 | File or folder | Purpose |
@@ -90,6 +105,8 @@ scripted run looks like:
 | `extract.py` | Extractor for Factory's StuffIt archive |
 | `hooks.c` | Fixed 640x480 screen and windowed menu/dialog presentation |
 | `tests/` | Recompiler checks, unit tests, and scripted game tests |
+| `tools/source_kit.py`, `tools/check_kit.py` | Pack the source kit for a release, and check it without the original game |
+| `tools/package.py` | Packs a finished build for your own use |
 
 ## Legal note
 
@@ -97,3 +114,9 @@ Factory - An Industrial Devolution is a commercial game. This repository contain
 configuration, extraction script, hooks, and tests. Do not commit the original archive, extracted
 resources, built executables, save data, or `game.local.toml`. This project is not affiliated with
 or endorsed by the original publisher, trademark holder, or Apple Inc.
+
+## Licence
+
+The code in this repository is released under the MIT licence; see [LICENSE](LICENSE). The licence does not cover
+Factory - An Industrial Devolution itself, which belongs to its owners and is not included. This project is not affiliated with or
+endorsed by them or by Apple Inc.
