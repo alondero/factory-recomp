@@ -6,6 +6,8 @@ game.local.toml
 # Generated extraction, recompilation, objects, screenshots, logs, and the linked executable.
 build/
 dist/
+*.apk
+*.keystore
 build-log.txt
 build-survey.txt
 factoryanindustrialdevolution.exe
