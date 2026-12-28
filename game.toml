@@ -35,3 +35,6 @@ init = "factory_init"        # function in hooks.c, run once at startup
 # expect = "4e75"
 # replace = "4e71"
 # comment = "why"
+
+[android]
+icon = "original"
