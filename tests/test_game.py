@@ -22,12 +22,12 @@ class GameTest(unittest.TestCase):
         with open(os.path.join(data, "empty.pref"), "wb"):
             pass
         exe = H.build_unit(os.path.join(H.root, "tests", "unit_resource.c"))
-        r = subprocess.run([exe], capture_output=True, text=True, cwd=H.root)
+        r = subprocess.run([exe], check=False, capture_output=True, text=True, cwd=H.root)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_window_config_hook_fixes_screen_and_keeps_menu(self):
         exe = H.build_unit(os.path.join(H.root, "tests", "unit_window_config.c"))
-        r = subprocess.run([exe], capture_output=True, text=True, cwd=H.root)
+        r = subprocess.run([exe], check=False, capture_output=True, text=True, cwd=H.root)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_starts_and_draws(self):

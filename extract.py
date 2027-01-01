@@ -4,11 +4,17 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "centris"))
-from centris.formats import archive  # noqa: E402
+from centris.formats import archive
 
 
 def clean(part):
     return re.sub(r'[<>:"/\|?*\x00-\x1f]', "_", part)
+
+
+def sidecar(rel, suffix):
+    folder, _, leaf = rel.rpartition("/")
+    name = "." + leaf + suffix
+    return f"{folder}/{name}" if folder else name
 
 
 def extract(source_path):
@@ -24,6 +30,9 @@ def extract(source_path):
         if not parts or parts[0] == "Documentation":
             continue
         rel = "/".join(clean(p) for p in parts)
-        content = mf.data if mf.data else mf.rsrc
-        out["files"][rel] = content
+        out["files"][rel] = mf.data or b""
+        if mf.rsrc:
+            out["files"][sidecar(rel, ".rsrc")] = mf.rsrc
+        finder = bytes(mf.type[:4]).ljust(4, b"?") + bytes(mf.creator[:4]).ljust(4, b"?")
+        out["files"][sidecar(rel, ".macfinder")] = finder + bytes(24)
     return out
